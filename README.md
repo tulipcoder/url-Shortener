@@ -137,4 +137,4 @@ LinkShort aims to evolve into an advanced URL management platform with user auth
 
 Developed as a full-stack web development project
 
-This project is available for educational and portfolio purposes.
+
