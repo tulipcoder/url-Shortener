@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkShort | Smart URL Shortener</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>     
+
+    </head>
+
+    
+
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo"><span>↗</span> LinkShort<span class="dot">.</span></a>
+
+    <div class="nav-links">
+        <a class="active" href="/">Home</a>
+        <a href="/analytics">Analytics</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </div>
+
+    <a href="#shortener" class="nav-cta">Get Started ↗</a>
+</nav>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero" id="shortener">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="pulse"></span>
+            SMART URL SHORTENER
+        </div>
+
+        <h1>
+            Shorten Your Links.
+            <span>Share More.</span>
+        </h1>
+
+        <p class="hero-copy">
+            Turn long and complicated URLs into short, clean and powerful links.
+            Share anywhere, generate QR codes and track every click.
+        </p>
+
+        <div class="hero-points">
+            <div><span>✓</span> Quick URL shortening</div>
+            <div><span>✓</span> Instant QR code generation</div>
+            <div><span>✓</span> Track every click</div>
+        </div>
+
+        <div class="shortener-card">
+
+            <div class="card-title">
+                <div class="card-symbol">↗</div>
+                <div>
+                    <h3>Shorten a URL</h3>
+                    <p>Make your long link short and simple</p>
+                </div>
+            </div>
+
+            <form action="/shorten" method="POST">
+
+                <label for="url">Your original URL</label>
+
+                <div class="url-input">
+                    <span>↗</span>
+                    <input
+                        type="url"
+                        id="url"
+                        name="url"
+                        placeholder="https://example.com/your-long-url"
+                        required
+                    >
+                </div>
+
+                <button class="shorten-btn" type="submit">
+                    Shorten My Link <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="card-note">
+                ✦ Fast · Simple · Easy to use
+            </div>
+
+        </div>
+
+        <!-- RESULT + QR CODE -->
+        {% if short_url %}
+
+        <div class="result-card">
+
+            <div class="result-heading">
+                <span class="result-check">✓</span>
+                <div>
+                    <h3>{{ message }}</h3>
+                    <p>Your short link is ready to share!</p>
+                </div>
+            </div>
+
+            <div class="result-link-row">
+                <a href="{{ short_url }}" target="_blank" rel="noopener">
+                    {{ short_url }}
+                </a>
+
+                <button type="button" class="copy-btn"
+                    onclick="copyShortLink(this)">
+                    Copy
+                </button>
+            </div>
+
+            <p class="copy-feedback" aria-live="polite"></p>
+
+            <div class="qr-section">
+
+                <div>
+                    <h3>Your QR Code</h3>
+                    <p>Scan to open your shortened link</p>
+                </div>
+
+                <div id="qrcode" class="qr-code"></div>
+
+                <button type="button" class="download-qr-btn"
+                    onclick="downloadQR()">
+                    ↓ Download QR Code
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <div class="hero-caption">
+            YOUR LINKS. YOUR CONTROL.
+        </div>
+
+    </div>
+
+    <div class="hero-decoration"></div>
+
+</section>
+
+
+<!-- STATS -->
+<section class="stats-section">
+
+    <div class="stats-heading">
+        <span class="section-label">LINKSHORT AT A GLANCE</span>
+        <h2>Small links.<br><span>Big possibilities.</span></h2>
+    </div>
+
+    <div class="stats-list">
+
+        <div class="stat-item">
+            <span class="stat-icon">↗</span>
+            <h3>Quick</h3>
+            <p>Generate short links</p>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-icon">◎</span>
+            <h3>Trackable</h3>
+            <p>Monitor link clicks</p>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-icon">◇</span>
+            <h3>Simple</h3>
+            <p>Share links with ease</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+        <span class="section-label">WHAT MAKES US DIFFERENT</span>
+        <h2>Everything you need.<br><span>Nothing you don't.</span></h2>
+        <p>Useful tools to make your links easier to manage and share.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <span class="feature-count">01</span>
+            <div class="feature-icon violet">↗</div>
+            <h3>Quick URL Shortening</h3>
+            <p>Convert long and complicated URLs into short, clean links in seconds.</p>
+            <span class="feature-arrow">↗</span>
+        </article>
+
+        <article class="feature-card">
+            <span class="feature-count">02</span>
+            <div class="feature-icon pink">◎</div>
+            <h3>Click Tracking</h3>
+            <p>Keep track of how many times your shortened links are visited.</p>
+            <span class="feature-arrow">↗</span>
+        </article>
+
+        <article class="feature-card">
+            <span class="feature-count">03</span>
+            <div class="feature-icon blue">⌁</div>
+            <h3>QR Code Generator</h3>
+            <p>Generate and download QR codes for your shortened links.</p>
+            <span class="feature-arrow">↗</span>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+
+    <div class="section-heading">
+        <span class="section-label">THREE SIMPLE STEPS</span>
+        <h2>How it <span>works.</span></h2>
+        <p>Getting your short link is easier than you think.</p>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step">
+            <span class="step-number">01</span>
+            <div class="step-icon">🔗</div>
+            <h3>Paste your URL</h3>
+            <p>Copy your original long URL and paste it into the box.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">02</span>
+            <div class="step-icon">✂</div>
+            <h3>Shorten it</h3>
+            <p>Click the button and create your unique short link.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">03</span>
+            <div class="step-icon">📊</div>
+            <h3>Track and share</h3>
+            <p>Share your link or QR code and monitor its click activity.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+
+    <div class="about-copy">
+        <span class="section-label">ABOUT LINKSHORT</span>
+
+        <h2>Less link.<br><span>More impact.</span></h2>
+
+        <p>
+            LinkShort makes online sharing simple and efficient.
+            Create short links, generate QR codes, share them easily
+            and track their performance in one place.
+        </p>
+
+        <a href="#shortener" class="about-btn">
+            Try LinkShort →
+        </a>
+    </div>
+
+    <div class="about-art">
+
+        <div class="mock-window">
+
+            <div class="mock-top">
+                <i></i><i></i><i></i>
+            </div>
+
+            <div class="mock-row">
+                <small>ORIGINAL URL</small>
+                <div>example.com/a-very-long-url...</div>
+            </div>
+
+            <div class="mock-down">↓</div>
+
+            <div class="mock-row mock-short">
+                <small>YOUR SHORT LINK</small>
+                <div>{{ request.host_url }}abc123</div>
+            </div>
+
+            <div class="mock-status">
+                <span></span> Link ready to share
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div>
+            <a href="/" class="logo footer-logo">
+                <span>↗</span> LinkShort<span class="dot">.</span>
+            </a>
+            <p>Making long links short and sharing simple.</p>
+        </div>
+
+        <div class="footer-nav">
+            <a href="/">Home</a>
+            <a href="/analytics">Analytics</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 LinkShort. All rights reserved.</span>
+        <span>Made with care.</span>
+    </div>
+
+</footer>
+
+
+
+    
+</body>
+</html> 
